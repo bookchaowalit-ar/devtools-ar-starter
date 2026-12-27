@@ -1,3 +1,4 @@
+# Shared by every repository: platform-ci-workflows, standard/README.md.
 root = true
 
 [*]
@@ -8,5 +9,14 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 
-[*.md]
+[*.{py,rs,swift,kt,kts,cs,java}]
+indent_size = 4
+
+[{*.go,Makefile,*.mk}]
+indent_style = tab
+
+[*.{md,mdx}]
 trim_trailing_whitespace = false
+
+[*.{bat,cmd,ps1}]
+end_of_line = crlf
