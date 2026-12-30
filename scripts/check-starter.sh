@@ -38,7 +38,7 @@ fi
 # 6. Status is honest: a starter must not ship product code yet.
 status=$(grep -E '^\- \*\*Status:\*\*' README.md | sed -E 's/.*\*\* //')
 if [[ "$status" == starter* ]]; then
-  if git ls-files | grep -Ev '^(README\.md|LICENSE|\.gitignore|\.editorconfig|AGENTS\.md|CLAUDE\.md|docs/|scripts/check-starter\.sh|\.github/)' ; then
+  if git ls-files | grep -Ev '^(README\.md|LICENSE|\.gitignore|\.editorconfig|AGENTS\.md$|CLAUDE\.md$|docs/|scripts/check-starter\.sh|\.github/)' ; then
     err "README says '$status' but the files above look like implementation; update the Status line"
   fi
 fi
